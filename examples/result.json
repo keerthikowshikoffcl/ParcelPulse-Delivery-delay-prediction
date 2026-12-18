@@ -1,0 +1,68 @@
+{
+  "dispatch": {
+    "version": "dispatch-sim-v1",
+    "probability": 0.810123,
+    "priority": "Review",
+    "effects": [
+      {
+        "feature": "Time left",
+        "log_odds": 2.192
+      },
+      {
+        "feature": "Traffic",
+        "log_odds": 0.368
+      },
+      {
+        "feature": "Rainfall",
+        "log_odds": 0.343
+      },
+      {
+        "feature": "Stops",
+        "log_odds": 0.292
+      },
+      {
+        "feature": "Distance",
+        "log_odds": -0.186
+      }
+    ],
+    "intercept": -1.558,
+    "reference": "HYD-2048",
+    "signals": {
+      "distance_km": 28.0,
+      "traffic": 8,
+      "rain_mm": 12.0,
+      "stops": 5,
+      "minutes_left": 85
+    },
+    "id": 3,
+    "recorded_at": "2026-12-16T17:27:11+00:00"
+  },
+  "preview_180_minutes": {
+    "version": "dispatch-sim-v1",
+    "probability": 0.050955,
+    "priority": "Monitor",
+    "effects": [
+      {
+        "feature": "Time left",
+        "log_odds": -2.183
+      },
+      {
+        "feature": "Traffic",
+        "log_odds": 0.368
+      },
+      {
+        "feature": "Rainfall",
+        "log_odds": 0.343
+      },
+      {
+        "feature": "Stops",
+        "log_odds": 0.292
+      },
+      {
+        "feature": "Distance",
+        "log_odds": -0.186
+      }
+    ],
+    "intercept": -1.558
+  }
+}

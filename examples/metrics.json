@@ -1,0 +1,25 @@
+{
+  "version": "dispatch-sim-v1",
+  "training_rows": 4800,
+  "test_rows": 1200,
+  "positive_test_cases": 399,
+  "threshold": 0.65,
+  "logistic": {
+    "roc_auc": 0.949,
+    "average_precision": 0.9045,
+    "brier": 0.0861,
+    "tn": 758,
+    "fp": 43,
+    "fn": 117,
+    "tp": 282
+  },
+  "neural_net": {
+    "roc_auc": 0.9464,
+    "average_precision": 0.8983,
+    "brier": 0.0878,
+    "tn": 758,
+    "fp": 43,
+    "fn": 111,
+    "tp": 288
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ParcelPulse · Dispatch desk</title>
+    <link href="/static/base.css" rel="stylesheet" />
+    <link href="/static/app.css" rel="stylesheet" />
+    <script defer src="/static/common.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 1 34 10v16L18 35 2 26V10Z" fill="#2958d9" />
+            <path d="m3 10 15 8 15-8M18 18v16M10 6l16 8.5v8" stroke="white" stroke-width="2" />
+          </svg>
+          ParcelPulse
+        </div>
+        <div class="row">
+          <span class="badge hide-mobile">Synthetic routes</span>
+          <span class="status off" id="status">Connecting</span>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="hero between">
+        <div>
+          <div class="eyebrow">Dispatch desk &nbsp; / &nbsp; Hyderabad</div>
+          <h1>Delivery risk</h1>
+          <p>Test a route before adding it to the shared dispatch log.</p>
+        </div>
+        <button id="metricsBtn">Model results ↗</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="grid">
+        <form class="panel" id="entry">
+          <div class="between">
+            <h2>Route details</h2>
+            <button class="link" id="reset" type="button">Reset</button>
+          </div>
+          <label>
+            Shipment ID
+            <input
+              name="reference"
+              required
+              pattern="[A-Z0-9\-]{3,22}"
+              maxlength="22"
+              value="HYD-2048"
+            />
+          </label>
+          <div class="fields">
+            <label>
+              Distance (km)
+              <input required name="distance_km" type="number" min="1" max="60" step="0.1" value="28" />
+            </label>
+            <label>
+              Time left (min)
+              <input required name="minutes_left" type="number" min="10" max="240" value="85" />
+            </label>
+            <label>
+              Rainfall (mm)
+              <input required name="rain_mm" type="number" min="0" max="40" step=".1" value="12" />
+            </label>
+            <label>
+              Stops remaining
+              <input name="stops" type="number" min="0" max="8" value="5" required />
+            </label>
+          </div>
+          <label>
+            <span class="between">
+              Traffic level
+              <output id="level">8 / 10</output>
+            </span>
+            <input type="range" min="1" max="10" name="traffic" value="8" />
+          </label>
+          <button class="primary full" id="save">Add to dispatch log &nbsp; →</button>
+        </form>
+        <section class="panel prediction">
+          <div class="between">
+            <h2>Late delivery estimate</h2>
+            <span id="priority" class="badge"></span>
+          </div>
+          <div class="explain">
+            <div>
+              <div class="gauge">
+                <svg viewBox="0 0 220 125" aria-hidden="true">
+                  <path
+                    d="M15 113 A95 95 0 0 1 205 113"
+                    stroke="#e8edf6"
+                    fill="none"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    id="arc"
+                    d="M15 113 A95 95 0 0 1 205 113"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                    pathLength="100"
+                    stroke-dasharray="0 100"
+                  />
+                </svg>
+                <b id="percent" aria-live="polite">…</b>
+              </div>
+              <p>Delay probability</p>
+            </div>
+            <div>
+              <h3>Model contributions</h3>
+              <small>Change in log-odds</small>
+              <div id="effects"></div>
+            </div>
+          </div>
+          <div class="hint">
+            <h3 id="advice">Calculating…</h3>
+            <p id="why">Review threshold &nbsp; ≥ 65%</p>
+          </div>
+        </section>
+      </div>
+      <section class="panel log">
+        <div class="between">
+          <h2>Dispatch log</h2>
+          <span class="quiet" id="saved" role="status"></span>
+        </div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Shipment</th>
+                <th>Distance</th>
+                <th>Traffic</th>
+                <th>Time left</th>
+                <th>Risk</th>
+                <th>Action</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+        <p id="empty">No dispatches yet. Add a route to compare estimates.</p>
+      </section>
+      <footer>
+        Simulated data only &nbsp; / &nbsp; Logistic regression &nbsp; / &nbsp; Every submission records
+        a new observation.
+      </footer>
+    </main>
+    <dialog id="metrics">
+      <div class="between">
+        <h2>Held-out model results</h2>
+        <button id="close">Close</button>
+      </div>
+      <p>4,800 training rows · 1,200 test rows · Synthetic data</p>
+      <div id="comparison"></div>
+      <p>
+        Logistic regression powers the live score. The neural network is a comparison model. A lower
+        Brier score indicates smaller probability errors.
+      </p>
+    </dialog>
+  </body>
+</html>

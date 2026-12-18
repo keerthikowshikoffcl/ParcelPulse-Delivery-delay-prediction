@@ -1,0 +1,205 @@
+:root {
+  --bg: #f3f6fb;
+  --panel: white;
+  --ink: #16263e;
+  --soft: #5c6e86;
+  --line: #dce3ef;
+  --accent: #2856d6;
+  --tint: #eaf0ff;
+  --btn: white;
+  --orange: #cf541e;
+}
+
+.status::before {
+  background: #17aa79;
+}
+
+.grid {
+  grid-template-columns: 0.9fr 1.5fr;
+}
+
+.panel {
+  box-shadow: 0 4px 10px #23356704;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+}
+
+input[type='range'] {
+  padding: 0;
+  accent-color: var(--accent);
+  margin: 12px 0 0;
+}
+
+.explain {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  align-items: center;
+  gap: 30px;
+  margin: 36px 0 30px;
+}
+
+.gauge {
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  margin: auto;
+  color: var(--accent);
+}
+
+.gauge b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(34px, 3vw, 44px);
+  letter-spacing: -2px;
+  color: var(--ink);
+}
+
+.gauge + p {
+  text-align: center;
+  font-size: 14px;
+}
+
+#effects div {
+  display: grid;
+  grid-template-columns: 67px 1fr 48px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 11px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#effects b {
+  text-align: right;
+  font-weight: 600;
+}
+
+#effects i {
+  background: #edf1f8;
+  border-radius: 4px;
+}
+
+#effects u {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: #476fe6;
+}
+
+#effects u.up {
+  background: #ed8549;
+}
+
+.hint {
+  background: #f4f7fc;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.hint p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.badge.review {
+  background: #fff0e3;
+  color: #aa400e;
+}
+
+.badge.monitor {
+  background: #e0f6ed;
+  color: #137457;
+}
+
+.log {
+  margin-top: 20px;
+}
+
+.table {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+th {
+  font-weight: 500;
+  color: var(--soft);
+  background: #f4f7fc;
+  font-size: 13px;
+}
+
+td,
+th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+td:first-child {
+  font-weight: bold;
+}
+
+#empty {
+  padding: 24px 0 0;
+}
+
+dialog {
+  border: none;
+  border-radius: 18px;
+  color: var(--ink);
+  width: min(540px, 94%);
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background: #09173588;
+}
+
+dialog p {
+  margin-top: 18px;
+}
+
+dialog h3 {
+  margin: 20px 0 6px;
+}
+
+@media (max-width: 560px) {
+  .explain {
+    grid-template-columns: 1fr;
+    margin: 22px 0;
+  }
+
+  .gauge {
+    max-width: 200px;
+  }
+
+  .fields {
+    gap: 0 8px;
+  }
+
+  .hero button {
+    font-size: 13px;
+  }
+
+  #effects div {
+    grid-template-columns: 82px 1fr 52px;
+  }
+}
